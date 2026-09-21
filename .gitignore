@@ -1,0 +1,6 @@
+/log
+/evidence
+ecosystem.config.js
+nginx.conf.example
+node_modules
+.env

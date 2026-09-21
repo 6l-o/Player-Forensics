@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LogTeam — Player Intelligence</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
+</head>
+<body class="landing">
+
+<div class="bg-gradient"></div>
+<div class="bg-grid"></div>
+
+<div class="land-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<nav class="land-nav">
+  <div class="logo-mark">
+    <i class="fas fa-shield-halved"></i>
+    LogTeam
+  </div>
+</nav>
+
+<main class="land-main">
+  <div class="hero">
+    <div class="hero-badge">
+      <i class="fas fa-circle-dot"></i>
+      Player Intelligence Platform
+    </div>
+
+    <h1 class="hero-title">
+      Track. Analyze.<br><span class="grad-text">Protect.</span>
+    </h1>
+    <p class="hero-sub">
+      Advanced cross-server player log monitoring for FiveM server administrators.
+      Search any identifier, detect alt accounts and bans, manage your team’s access — all in one place.
+    </p>
+
+    <div id="error-banner" class="error-banner hidden"></div>
+
+    <a href="/auth/discord" class="btn-discord" id="login-btn">
+      <svg width="22" height="16" viewBox="0 0 71 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M60.1 4.9A58.6 58.6 0 0 0 45.6.6a40.6 40.6 0 0 0-1.8 3.7 54.2 54.2 0 0 0-16.3 0A40 40 0 0 0 25.6.6 58.5 58.5 0 0 0 11.1 4.9C1.6 19.3-.98 33.3.31 47.1a59 59 0 0 0 18 9.1 44.8 44.8 0 0 0 3.9-6.3 38.4 38.4 0 0 1-6.1-2.9l1.5-1.2a42 42 0 0 0 36 0l1.5 1.2a38.3 38.3 0 0 1-6.1 2.9 44.8 44.8 0 0 0 3.9 6.3 58.8 58.8 0 0 0 18-9.1C72.6 31 69.2 17 60.1 4.9ZM23.7 38.7c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2c3.5 0 6.4 3.2 6.3 7.2 0 4-2.8 7.2-6.3 7.2Zm23.6 0c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2c3.5 0 6.4 3.2 6.3 7.2 0 4-2.8 7.2-6.3 7.2Z" fill="white"/>
+      </svg>
+      Login with Discord
+    </a>
+  </div>
+
+  <div class="features">
+    <div class="feat-card">
+      <div class="feat-icon" style="background:var(--accent-008);border:1px solid var(--accent-02);color:var(--accent)">
+        <i class="fas fa-magnifying-glass"></i>
+      </div>
+      <h3>Cross-Server Search</h3>
+      <p>Search by Discord ID, Steam, License, XBL, Live ID, or IP. Instantly find alt accounts — any identifier that links to another Discord ID is highlighted automatically.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon" style="background:var(--success-bg);border:1px solid var(--success-border);color:var(--success)">
+        <i class="fas fa-chart-pie"></i>
+      </div>
+      <h3>Live Dashboard</h3>
+      <p>Real-time player connection statistics, per-server activity breakdowns, and recent log feeds from all your monitored servers in one view.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon" style="background:var(--info-bg);border:1px solid var(--info-border);color:var(--info)">
+        <i class="fas fa-users-gear"></i>
+      </div>
+      <h3>Role-Based Access</h3>
+      <p>Fine-grained permission system. Restrict team members to specific servers. Approve or deny access with a single click from the admin panel.</p>
+    </div>
+  </div>
+</main>
+
+<script>
+  const p = new URLSearchParams(location.search);
+  const err = p.get('error');
+  if (err) {
+    const msgs = {
+      banned:       'Your account has been banned.',
+      auth_failed:  'Discord authentication failed. Please try again.',
+      invalid_state:'Invalid session state. Please try again.',
+      no_code:      'No authorization code received from Discord.',
+    };
+    const banner = document.getElementById('error-banner');
+    banner.textContent = msgs[err] || `Authentication error: ${err}`;
+    banner.classList.remove('hidden');
+  }
+</script>
+</body>
+</html>

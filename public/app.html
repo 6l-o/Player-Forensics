@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LogTeam</title>
+<link rel="stylesheet" href="/css/style.css?v=20260908-1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
+</head>
+<body class="app">
+
+<div class="bg-gradient"></div>
+<div class="bg-grid"></div>
+
+<div id="layout">
+
+  <!-- ── Sidebar ── -->
+  <aside id="sidebar">
+    <div class="sidebar-logo">
+      <i class="fas fa-shield-halved"></i>
+      <span>LogTeam</span>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <a href="/dashboard" class="nav-item" data-page="dashboard">
+        <i class="fas fa-chart-pie"></i><span>Dashboard</span>
+      </a>
+      <a href="/search" class="nav-item" data-page="search">
+        <i class="fas fa-magnifying-glass"></i><span>Search</span>
+      </a>
+      <a href="/shared-intel" class="nav-item nav-shared-intel hidden" data-page="shared-intel">
+        <i class="fas fa-people-arrows"></i><span>Shared Intel</span>
+      </a>
+      <a href="/evidence" class="nav-item nav-evidence hidden" data-page="evidence">
+        <i class="fas fa-file-shield"></i><span>Evidence</span>
+      </a>
+      <a href="/admin" class="nav-item nav-admin hidden" data-page="admin">
+        <i class="fas fa-users-gear"></i><span>Admin</span>
+      </a>
+      <a href="/dev" class="nav-item nav-dev hidden" data-page="dev">
+        <i class="fas fa-code"></i><span>Dev Panel</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-user" id="sidebar-user">
+      <div class="su-skeleton"></div>
+    </div>
+  </aside>
+
+  <!-- Mobile overlay -->
+  <div id="sb-overlay"></div>
+
+  <!-- ── Main wrapper ── -->
+  <div id="main-wrap">
+
+    <header id="topbar">
+      <button id="sb-toggle" aria-label="Toggle sidebar">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div id="page-title">Dashboard</div>
+      <div class="topbar-right">
+        <button id="logout-btn" class="btn btn-ghost btn-sm">
+          <i class="fas fa-sign-out-alt"></i>
+          <span class="hide-xs">Logout</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="page-content">
+      <div class="init-loader">
+        <i class="fas fa-circle-notch fa-spin"></i>
+      </div>
+    </main>
+
+  </div><!-- /main-wrap -->
+
+</div><!-- /layout -->
+
+<!-- ── Toast container ── -->
+<div id="toasts"></div>
+
+<!-- ── Modal ── -->
+<div id="modal-overlay" class="hidden" role="dialog" aria-modal="true">
+  <div id="modal-box">
+    <div id="modal-head">
+      <h3 id="modal-title"></h3>
+      <button id="modal-close" aria-label="Close"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="modal-body"></div>
+    <div id="modal-foot"></div>
+  </div>
+</div>
+
+<!-- ── Scripts ── -->
+<!-- Bump asset_version after frontend deployments to bypass VPS/browser caches. -->
+<script src="/js/app.js?v=20260907-2"></script>
+<script src="/js/dashboard.js?v=20260907-1"></script>
+<script src="/js/search.js?v=20260908-1"></script>
+<script src="/js/sharedIntel.js?v=20260901-1"></script>
+<script src="/js/admin.js?v=20260821-9"></script>
+<script src="/js/dev.js?v=20260907-3"></script>
+<script src="/js/evidence.js?v=20260821-9"></script>
+
+</body>
+</html>

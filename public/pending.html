@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LogTeam — Pending Approval</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
+</head>
+<body class="pending-page">
+
+<div class="bg-gradient"></div>
+<div class="bg-grid"></div>
+
+<div class="land-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+</div>
+
+<div class="pending-box">
+  <div class="pending-icon">
+    <i class="fas fa-clock"></i>
+  </div>
+  <h1>Account Pending</h1>
+  <p>Your account is awaiting approval from an administrator. You'll be able to access the dashboard once approved.</p>
+  <div class="pending-steps">
+    <div class="step done"><i class="fas fa-check"></i><span>Logged in with Discord</span></div>
+    <div class="step active"><i class="fas fa-clock"></i><span>Waiting for admin approval</span></div>
+    <div class="step"><i class="fas fa-shield-halved"></i><span>Access granted</span></div>
+  </div>
+  <a href="/auth/logout" class="btn btn-ghost" style="margin-top:1.5rem">
+    <i class="fas fa-sign-out-alt"></i> Sign out
+  </a>
+</div>
+
+</body>
+</html>
